@@ -1,0 +1,21 @@
+<div class="container mt-4">
+    <h2>📊 Estadísticas de Vuelos</h2>
+    <ul class="list-group mt-3">
+        <li class="list-group-item">
+            Vuelos Nacionales: <strong>{{ national_count }}</strong>
+        </li>
+        <li class="list-group-item">
+            Vuelos Internacionales: <strong>{{ international_count }}</strong>
+        </li>
+        <li class="list-group-item">
+            Precio promedio de vuelos Nacionales: 
+            <strong>
+                {% if avg_national_price %}
+                    ${{ avg_national_price|floatformat:2 }}
+                {% else %}
+                    No hay vuelos nacionales registrados
+                {% endif %}
+            </strong>
+        </li>
+    </ul>
+</div>

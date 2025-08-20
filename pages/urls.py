@@ -1,0 +1,29 @@
+from django.urls import path
+#from .views import homePageView
+from .views import HomePageView, AboutPageView, ContactPageView, ProductIndexView, \
+ProductShowView, ProductCreateView, ProductCreateSuccess, CartView, CartRemoveAllView, \
+ImageViewFactory, ImageViewNoDI, RegisterFlightView, ListFlightsView, FlightStatsView
+from .utils import ImageLocalStorage
+
+urlpatterns = [
+    #path("", homePageView,name='home'),
+    path('', HomePageView.as_view(), name='home'),
+    path("registrar/", RegisterFlightView.as_view(), name="registrar"),
+    path("listar/", ListFlightsView.as_view(), name="listar"),
+    path("estadisticas/", FlightStatsView.as_view(), name="estadisticas"),
+    #path('listar-vuelos'),
+    #path('estadisticas-vuelos')
+    path('about/', AboutPageView.as_view(), name='about'),
+    path('contact/', ContactPageView.as_view(), name='contact'),
+    path('products/', ProductIndexView.as_view(), name='index'),    
+    path('products/create', ProductCreateView.as_view(), name='form'),
+    path('products/create/success', ProductCreateSuccess.as_view(), name='product-created'),
+    path('products/<str:id>', ProductShowView.as_view(), name='show'),
+    path('cart/', CartView.as_view(), name='cart_index'),
+    path('cart/add/<str:product_id>', CartView.as_view(), name='cart_add'),
+    path('cart/removeAll', CartRemoveAllView.as_view(), name='cart_removeAll'),
+    path('image/', ImageViewFactory(ImageLocalStorage()).as_view(), name='image_index'),
+    path('image/save', ImageViewFactory(ImageLocalStorage()).as_view(), name='image_save'),
+    path('imagenotdi/', ImageViewNoDI.as_view(), name='imagenodi_index'),
+    path('image/save', ImageViewNoDI.as_view(), name='imagenodi_save')
+]
